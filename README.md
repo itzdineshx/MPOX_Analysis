@@ -1,124 +1,115 @@
-# **Monkeypox (MPOX) Case Analysis and Forecasting Using Time Series Models**
+<div align="center">
 
-### **Project Overview**
-This project involves a comprehensive analysis and time series forecasting of global Monkeypox (MPOX) cases during the 2022-2024 outbreak. The analysis leverages historical data and employs advanced time series models such as ARIMA and SARIMA to predict future trends in Monkeypox cases. The results aim to provide valuable insights into the outbreak's trajectory and inform public health strategies.
+# MPOX Analysis & Forecasting
 
-### **Table of Contents**
-1. [Introduction](#introduction)
-2. [Project Objectives](#project-objectives)
-3. [Data Sources](#data-sources)
-4. [Methodology](#methodology)
-5. [Results and Visualizations](#results-and-visualizations)
-6. [Project Structure](#project-structure)
-7. [How to Run the Project](#how-to-run-the-project)
-8. [Dependencies](#dependencies)
-9. [Limitations and Future Work](#limitations-and-future-work)
-10. [Contributing](#contributing)
-11. [License](#license)
+Exploratory analysis of historical mpox case data with ARIMA and seasonal ARIMA forecasts.
 
-### **Introduction**
-Monkeypox (MPOX) is an emerging zoonotic disease that has seen a resurgence in human cases globally since 2022. Accurate forecasting of Monkeypox incidence is crucial for public health planning and intervention. This project uses historical case data, explores key epidemiological trends, and applies forecasting techniques to model future cases.
+[![Python](https://img.shields.io/badge/Python-notebook-3776AB?logo=python&logoColor=white)](Mpox_Analysis_and_Forecasting.ipynb)
+[![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)](Mpox_Analysis_and_Forecasting.ipynb)
+[![pandas](https://img.shields.io/badge/pandas-data%20analysis-150458?logo=pandas&logoColor=white)](requirements.txt)
+[![statsmodels](https://img.shields.io/badge/statsmodels-time%20series-336699)](requirements.txt)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-### **Project Objectives**
-- **Analyze Historical Data**: To identify key trends and patterns in global Monkeypox cases.
-- **Develop Predictive Models**: Using ARIMA and SARIMA models to forecast future case numbers.
-- **Visualize Findings**: To present complex data and results in an intuitive format using plots and visualizations.
-- **Provide Recommendations**: Based on the forecast results, suggest actionable strategies for public health authorities.
+[Open the notebook](Mpox_Analysis_and_Forecasting.ipynb) · [View plots](Plots_and_Forecastings) · [Read the report](Mpox_Analysis_Forecasting_Report.pdf)
 
-### **Data Sources**
-The project utilizes publicly available data from reputable sources:
-- **World Health Organization (WHO)**: [Monkeypox Situation Dashboard](https://www.who.int/emergencies/situations/monkeypox-2022)
-- **Centers for Disease Control and Prevention (CDC)**: [Monkeypox Cases and Data](https://www.cdc.gov/poxvirus/monkeypox/index.html)
-- **Global Health Observatory (GHO)**: [GHO Data Repository](https://www.who.int/data/gho)
+</div>
 
-### **Methodology**
-The project employs a multi-step approach involving:
-1. **Data Collection and Preprocessing**: Importing datasets, handling missing values, and normalizing case numbers.
-2. **Time Series Analysis**: Using decomposition to identify trend, seasonality, and residual components.
-3. **Model Selection and Training**: Implementing ARIMA and SARIMA models to forecast future case trends.
-4. **Model Evaluation**: Using metrics like Root Mean Square Error (RMSE) and Mean Absolute Percentage Error (MAPE) to assess model accuracy.
-5. **Visualization**: Creating informative plots to present key insights and results.
+> **Scope:** This is an exploratory notebook based on a fixed dataset in the repository. Its forecasts are examples tied to that historical data, not live case estimates or public-health guidance.
 
-### **Results and Visualizations**
-- **Global Monkeypox Cases and Deaths Over Time**: Visualizing historical trends.
-- **Top 10 Locations by Total Cases and Cases per Million**: Identifying regions with the highest burden.
-- **Case Fatality Rate Analysis**: Understanding disease severity.
-- **Forecasting Plots**: Predictions using ARIMA and SARIMA models, including next-year projections.
+## At a glance
 
-### **Project Structure**
-The repository is structured as follows:
+| Component | What is included |
+| --- | --- |
+| Data | [<code>monkeypox.csv</code>](monkeypox.csv), with date, location, case, death, per-million, and annotation fields |
+| Analysis | [<code>Mpox_Analysis_and_Forecasting.ipynb</code>](Mpox_Analysis_and_Forecasting.ipynb) |
+| Models | ARIMA and SARIMA/SARIMAX examples in the notebook; archived model files in [<code>MODELS/</code>](MODELS) |
+| Visuals | Saved figures in [<code>Plots_and_Forecastings/</code>](Plots_and_Forecastings) and model diagrams in [<code>MODELS/</code>](MODELS) |
+| Reports | [Project report (PDF)](Mpox_Analysis_Forecasting_Report.pdf), [project report (DOCX)](Mpox_Analysis_Forecasting_Report.docx), and [analysis PDF](Mpox_Analysis_and_Forecast.pdf) |
 
-```
-├── data/                      # Directory for datasets (raw and processed)
-│   ├── mpox_cases_global.csv
-│   └── additional_data_sources/
-├── notebooks/                 # Jupyter notebooks for exploratory analysis and model building
-│   ├── data_analysis.ipynb
-│   └── forecasting_models.ipynb
-├── plots/                     # Directory for generated plots and visualizations
-│   ├── global_cases_trend.png
-│   └── sarima_forecast.png
-├── README.md                  # Project description and overview
-├── requirements.txt           # Python dependencies and libraries
-└── src/                       # Source code for data processing and modeling
-    ├── data_preprocessing.py
-    ├── arima_model.py
-    └── sarima_model.py
-```
+## Analysis workflow
 
-### **How to Run the Project**
-To run this project locally, follow these steps:
+~~~mermaid
+flowchart TD
+    CSV["monkeypox.csv"] --> Inspect["Inspect dates, fields, and missing values"]
+    Inspect --> Prepare["Convert dates, fill selected fields, remove duplicates and outliers"]
+    Prepare --> EDA["Explore daily trends, locations, and relationships"]
+    EDA --> Series["Aggregate new cases by date"]
+    Series --> Diagnose["ADF, ACF, and PACF checks"]
+    Diagnose --> ARIMA["Fit ARIMA examples"]
+    Diagnose --> SARIMA["Fit seasonal SARIMAX example"]
+    ARIMA --> Forecast["Generate forecasts and plots"]
+    SARIMA --> Forecast
+~~~
 
-1. **Clone the Repository**:
-   ```bash
-   git clone https://github.com/your-username/monkeypox-forecasting.git
-   cd monkeypox-forecasting
-   ```
+The notebook explores global cases and deaths over time, leading locations by cases and cases per million, case fatality ratios, correlations, geographic views, and selected country series. It fits an ARIMA example with order <code>(5, 1, 0)</code> and a seasonal SARIMAX example with order <code>(5, 1, 0)</code> and seasonal order <code>(1, 1, 1, 7)</code>. Forecast cells illustrate multiple horizons; these are notebook examples rather than a deployed forecasting service.
 
-2. **Create a Virtual Environment** (Optional):
-   ```bash
-   python -m venv venv
-   source venv/bin/activate   # On Windows, use `venv\Scripts\activate`
-   ```
+## Repository figures
 
-3. **Install Dependencies**:
-   Install the required packages using the `requirements.txt` file:
-   ```bash
-   pip install -r requirements.txt
-   ```
+The following images are referenced directly from this repository:
 
-4. **Run the Jupyter Notebooks**:
-   Open the project’s Jupyter notebooks to run the analysis and model building scripts:
-   ```bash
-   jupyter notebook notebooks/data_analysis.ipynb
-   ```
+| ARIMA model | Seasonal model |
+| --- | --- |
+| ![Repository ARIMA block diagram](MODELS/ARIMA_Block_diagram.jpeg) | ![Repository SARIMAX block diagram](MODELS/SARIMAX_Block_diagram.jpeg) |
 
-5. **View Plots and Results**:
-   Once the analysis is complete, navigate to the `plots/` directory to view generated visualizations.
+| Saved visualization | Saved visualization |
+| --- | --- |
+| ![Repository plot 1](Plots_and_Forecastings/plot1.png) | ![Repository plot 10](Plots_and_Forecastings/plot10.png) |
 
-### **Dependencies**
-The following Python libraries are required for this project:
-- `pandas`
-- `numpy`
-- `matplotlib`
-- `seaborn`
-- `statsmodels`
-- `scikit-learn`
-- `jupyter`
+[Browse all 14 saved plots](Plots_and_Forecastings).
 
-To install them, run:
-```bash
-pip install -r requirements.txt
-```
+## Run the notebook
 
-### **Limitations and Future Work**
-While the project offers valuable insights, it has certain limitations:
-- **Data Quality**: The accuracy of the models is dependent on the quality and completeness of the underlying data.
-- **Model Complexity**: The ARIMA and SARIMA models used may not capture all the nuances of disease spread.
-- **Future Enhancements**: Incorporating machine learning models such as LSTM or Prophet could improve predictive accuracy.
+1. Clone the repository and create an environment. Python 3.10 is a practical choice for the pinned dependencies.
 
-### **Contributing**
-Contributions are welcome! If you'd like to contribute to this project, please open an issue or submit a pull request. Ensure that your code adheres to the existing style and is well-documented.
+   ~~~bash
+   git clone https://github.com/itzdineshx/MPOX_Analysis_Forecasting.git
+   cd MPOX_Analysis_Forecasting
+   python -m venv .venv
+   # macOS/Linux: source .venv/bin/activate
+   # Windows PowerShell: .venv\Scripts\Activate.ps1
+   python -m pip install -r requirements.txt
+   ~~~
 
-### **License**
-This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
+2. The notebook also imports <code>geopandas</code> and <code>folium</code> for map-related cells; these packages are **not** listed in <code>requirements.txt</code>. Install them if you intend to run those cells:
+
+   ~~~bash
+   python -m pip install geopandas folium
+   ~~~
+
+3. Open the notebook:
+
+   ~~~bash
+   jupyter notebook Mpox_Analysis_and_Forecasting.ipynb
+   ~~~
+
+4. Before running the CSV load cell locally, change <code>pd.read_csv("/content/monkeypox.csv")</code> to <code>pd.read_csv("monkeypox.csv")</code>. The committed path is for Google Colab. Alternatively, [open in Colab](https://colab.research.google.com/github/itzdineshx/MPOX_Analysis_Forecasting/blob/main/Mpox_Analysis_and_Forecasting.ipynb) and upload or copy the CSV to <code>/content/monkeypox.csv</code>.
+
+The geography cell downloads a Natural Earth ZIP file during execution, so that part requires network access. Some cells write HTML or display plots when run; the repository already contains saved figures for browsing without rerunning the notebook.
+
+## Files
+
+~~~text
+MPOX_Analysis_Forecasting/
+├── Mpox_Analysis_and_Forecasting.ipynb   # analysis and forecast cells
+├── monkeypox.csv                         # committed historical dataset
+├── requirements.txt                      # pinned core Python packages
+├── Plots_and_Forecastings/               # 14 saved PNG figures
+├── MODELS/                               # diagrams and ZIP model archives
+├── Mpox_Analysis_Forecasting_Report.pdf  # project report
+├── Mpox_Analysis_Forecasting_Report.docx # editable report
+├── Mpox_Analysis_and_Forecast.pdf        # additional analysis document
+└── LICENSE
+~~~
+
+Model ZIP archives also appear in the repository root. The notebook itself is the source of the analysis steps; there is no separate <code>src/</code>, <code>data/</code>, or <code>notebooks/</code> directory.
+
+## Interpretation and limitations
+
+- The committed CSV is a snapshot. The README does not establish a verified original publisher or update cadence for this particular file; check the dataset provenance and date range before reuse.
+- The notebook uses filtering and selected missing-value fills. Review their effect on totals and country comparisons before interpreting plots.
+- An in-sample or misaligned metric does not establish forecast performance. Use a dated holdout or rolling-origin evaluation before comparing models or reporting accuracy.
+- Longer forecast horizons are especially sensitive to reporting changes, missing observations, and shifting outbreak dynamics. Treat the charts as exploratory examples.
+
+## License
+
+Code is provided under the [MIT License](LICENSE). Check the provenance and terms of the dataset and any included third-party assets separately.
